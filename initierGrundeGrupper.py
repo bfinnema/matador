@@ -26,17 +26,23 @@ def initierGrupper(groups, banken, spillere):
     grupper = []
     for group in groups:
         ejer = banken
+        ejerAfTo = banken
+        ejerAfEn = banken
         for spiller in spillere:
             if spiller.navn == group["owner"]:
                 ejer = spiller
+            if spiller.navn == group["ownerOfTwo"]:
+                ejerAfTo = spiller
+            if spiller.navn == group["ownerOfOne"]:
+                ejerAfEn = spiller
         gruppe = Gruppe(ejer)
         gruppe.navn = group["groupName"]
         gruppe.nummer = group["groupNumber"]
         gruppe.gruppeType = group["groupType"]
-        # gruppe.ejerTo = group["ownsTwo"]
-        # gruppe.ejerAfTo = group["ownerOfTwo"]
-        # gruppe.ejerAfEn = group["ownerOfOne"]
-        # gruppe.alleSolgt = group["soldOut"]
+        gruppe.ejerTo = group["ownsTwo"]
+        gruppe.ejerAfTo = ejerAfTo
+        gruppe.ejerAfEn = ejerAfEn
+        gruppe.alleSolgt = group["allSold"]
         # gruppe deltagere skal også komme fra db !!!
         grupper.append(gruppe)
     return grupper
@@ -56,10 +62,14 @@ def initierFelter(fields, grupper, banken, spillere):
             lejerater = [field["rentScheme"]["base"], field["rentScheme"]["one"], field["rentScheme"]["two"], field["rentScheme"]["three"], field["rentScheme"]["four"], field["rentScheme"]["five"]]
             if field["fieldType"] in ("Housing"):
                 felt = Gade(field["fieldName"],field["color"], field["fontColor"], typeTranslate[field["fieldType"]], field["price"], lejerater, ejer, gruppen, field["priceOfHouse"])
+                felt.antalHuse = field["numHouses"]
+                felt.pantsat = field["pledged"]
             elif field["fieldType"] in ("Shipping"):
                 felt = Rederi(field["fieldName"],field["color"], field["fontColor"], typeTranslate[field["fieldType"]], field["price"], lejerater, ejer, gruppen)
+                felt.pantsat = field["pledged"]
             elif field["fieldType"] in ("Brewery", "Breweri"):
                 felt = Bryggeri(field["fieldName"],field["color"], field["fontColor"], typeTranslate[field["fieldType"]], field["price"], lejerater, ejer, gruppen)
+                felt.pantsat = field["pledged"]
             else:
                 print("Wrong fieldtype")
             gruppen.deltagere.append(felt)

@@ -1,5 +1,3 @@
-from spiller import Spiller
-
 class Gruppe(object):
 
     def __init__(self, ejer):
@@ -33,52 +31,87 @@ class Gruppe(object):
             self.ejerTo = False
             self.ejerAfEn = sp
             self.ejerAfTo = sp
-        else:
-            if i == 2:
-                print("Du ejer nu to i gruppe %s" %self.navn)
-                self.ejerTo = True
-                self.ejerAfTo = sp
-                if len(self.deltagere) == 3 and self.alleSolgt:
-                    self.ejerAfEn = andenEjer
-                    print("andenEjer: %s ejer en grund i gruppe %s. ejerAfEn: %s" %(andenEjer.navn, self.navn, self.ejerAfEn.navn))
+        elif i == 2:
+            print("Du ejer nu to i gruppe %s" %self.navn)
+            self.ejerTo = True
+            self.ejerAfTo = sp
+            if len(self.deltagere) == 3 and self.alleSolgt:
+                self.ejerAfEn = andenEjer
+                print("andenEjer: %s ejer en grund i gruppe %s. ejerAfEn: %s" %(andenEjer.navn, self.navn, self.ejerAfEn.navn))
             print("%s ejer nu %s grunde i gruppe %s." %(sp.navn, i, self.nummer))
+        elif i == 1:
+            print("Du ejer nu en i gruppe %s" %self.navn)
+            if len(self.deltagere) == 2 and self.alleSolgt:
+                self.ejerTo = True
+                self.ejerAfEn = sp
+            print("%s ejer nu %s grunde i gruppe %s." %(sp.navn, i, self.nummer))
+        else:
+            print(f"Du ejer jo ikke nogen i gruppe {self.nummer}. Mærkeligt!")
         pass
 
-    def bygHuse(self, sp):
-        maxAntalKoeb = len(self.deltagere) * 5 - self.antalHuse()
-        if self.pantsatte():
-            print("Der er pantsatte grunde i %s. Du kan ikke bygge huse før de er afpantsat." %self.navn)
-        elif maxAntalKoeb < 1:
-            print("Du kan ikke købe flere hust til %s." %self.navn)
-        else:
-            antalKoeb = 1000
-            while antalKoeb == 1000:
-                try:
-                    a = input("Hvor mange huse vil du købe? (Max %s). Tast 0, hvis du har fortrudt. " %(maxAntalKoeb))
-                    if 0<=int(a)<maxAntalKoeb+1:
-                        antalKoeb = int(a)
-                        if antalKoeb * self.deltagere[0].husPris > sp.konto:
-                            print("Du har ikke råd til %s huse. Vælg et mindre antal." %antalKoeb)
-                            antalKoeb = 1000
-                    else:
-                        print("Tallet skal være større end 0 og højst %s, prøv igen.." %(maxAntalKoeb))
-                except ValueError:
-                    print("Du skal indtaste et tal!!")
-            if antalKoeb > 0:
-                deltager1 = self.deltagere[0]
-                i=0
-                for deltager in self.deltagere:
-                    if deltager.antalHuse < deltager1.antalHuse:
-                        deltager1 = deltager
-                        i += 1
-                    elif deltager.antalHuse == deltager1.antalHuse and deltager.pris > deltager1.pris:
-                        deltager1 = deltager
-                        i += 1
-                print("Første hus bygges på %s" %deltager1.navn)
-                for _ in range(antalKoeb):
-                    self.deltagere[i].bygHus(sp)
-                    i = (i+1)%len(self.deltagere)
-                print("Din konto er nu på %s kr." %sp.konto)
+    def bygHuse(self, sp, antalKoeb, banken):
+        def findGrund():
+            g = 0
+            færrestHuse = self.deltagere[0]
+            dyresteGrund = self.deltagere[0]
+            færrestHuseNo = 0
+            dyresteGrundNo = 0
+            refPris = self.deltagere[0].pris
+            refAntalHuse = self.deltagere[0].antalHuse
+            i = 0
+            for deltager in self.deltagere:
+                if deltager.pris > refPris:
+                    refPris = deltager.pris
+                    dyresteGrund = deltager
+                    dyresteGrundNo = i
+                if deltager.antalHuse < refAntalHuse:
+                    refAntalHuse = deltager.antalHuse
+                    færrestHuse = deltager
+                    færrestHuseNo = i
+                i += 1
+            if færrestHuse.antalHuse == dyresteGrund.antalHuse:
+                g = dyresteGrundNo
+            else:
+                g = færrestHuseNo
+            return g
+        for _ in range(antalKoeb):
+            grundNo = findGrund()
+            self.deltagere[grundNo].bygHus(sp, banken)
+            print(f"Der bygges hus på {self.deltagere[grundNo].navn}. Nu er der {self.deltagere[grundNo].antalHuse} på den grund")
+        print("Din konto er nu på %s kr." %sp.konto)
+        pass
+
+    def sælgHuse(self, sp, antalSalg, banken):
+        def findGrund():
+            g = 0
+            flestHuse = self.deltagere[0]
+            dyresteGrund = self.deltagere[0]
+            flestHuseNo = 0
+            dyresteGrundNo = 0
+            refPris = self.deltagere[0].pris
+            refAntalHuse = self.deltagere[0].antalHuse
+            i = 0
+            for deltager in self.deltagere:
+                if deltager.pris > refPris:
+                    refPris = deltager.pris
+                    dyresteGrund = deltager
+                    dyresteGrundNo = i
+                if deltager.antalHuse > refAntalHuse:
+                    refAntalHuse = deltager.antalHuse
+                    flestHuse = deltager
+                    flestHuseNo = i
+                i += 1
+            if flestHuse.antalHuse >= dyresteGrund.antalHuse:
+                g = flestHuseNo
+            else:
+                g = dyresteGrundNo
+            return g
+        for _ in range(antalSalg):
+            grundNo = findGrund()
+            self.deltagere[grundNo].saelgHus(sp, banken)
+            print(f"Der sælges hus fra {self.deltagere[grundNo].navn}. Nu er der {self.deltagere[grundNo].antalHuse} på den grund")
+        print("Din konto er nu på %s kr." %sp.konto)
+        pass
 
     def antalHuse(self):
         ah = 0

@@ -1,5 +1,3 @@
-from spiller import Spiller
-
 class Felt(object):
 
     def __init__(self, navn, farve, fontFarve, feltType):
@@ -15,7 +13,11 @@ class Felt(object):
 
     def landet(self, sp, terningSum, banken):
         print("%s er landet på %s af typen %s." %(sp.navn, self.navn, self.feltType))
-        return self.LaesFeltType(), 0, False
+        return banken, 0, 0
 
     def LaesFeltType(self):
         return self.feltType
+
+    def hentFeltEgenskaber(self):
+        feltEgenskaber = []
+        return feltEgenskaber

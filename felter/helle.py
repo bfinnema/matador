@@ -1,5 +1,4 @@
 from felter.felt import Felt
-from spiller import Spiller
 
 class Helle(Felt):
 
@@ -9,7 +8,14 @@ class Helle(Felt):
         pass
 
     def landet(self, sp, terningSum, banken):
-        print("Du lander på Helle og får overført %s" %self.gevinst)
-        self.beskedTilSpiller("Du lander på Helle og får overført %s" %self.gevinst)
+        print("Du lander på Helle og får overført %s kr." %self.gevinst)
+        sp.beskedTilSpiller("Du lander på Helle og får overført %s kr." %self.gevinst)
         banken.betal(sp, self.gevinst)
-        return self.LaesFeltType(), 0, False
+        return banken, 0, 0
+
+    def hentFeltEgenskaber(self):
+        feltEgenskaber = []
+        feltEgenskaber.append({"nøgle": "Navn", "værdi": self.navn})
+        feltEgenskaber.append({"nøgle": "Udbetaling", "værdi": self.gevinst})
+        beskrivelse = "Parkering"
+        return feltEgenskaber, beskrivelse

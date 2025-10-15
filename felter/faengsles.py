@@ -1,5 +1,4 @@
 from felter.felt import Felt
-from spiller import Spiller
 
 class Faengsles(Felt):
 
@@ -14,4 +13,10 @@ class Faengsles(Felt):
         sp.faarStartPenge = False
         sp.proevLykkenRyk = 1
         sp.faengslet = True
-        return self.LaesFeltType(), 0, False
+        return banken, 0, 5   # landetStatus = 5. De fængsles
+
+    def hentFeltEgenskaber(self):
+        feltEgenskaber = []
+        feltEgenskaber.append({"nøgle": "Navn", "værdi": self.navn})
+        beskrivelse = "De fængsles"
+        return feltEgenskaber, beskrivelse

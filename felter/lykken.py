@@ -1,5 +1,4 @@
 from felter.felt import Felt
-from spiller import Spiller
 
 class Lykken(Felt):
 
@@ -8,5 +7,11 @@ class Lykken(Felt):
         pass
 
     def landet(self, sp, terningSum, banken):
-        print("Du er landet på Prøv Lykken")
-        return self.LaesFeltType(), 0, False
+        print("Lykken felt. Du er landet på Prøv Lykken")
+        return banken, 0, 0
+
+    def hentFeltEgenskaber(self):
+        feltEgenskaber = []
+        feltEgenskaber.append({"nøgle": "Navn", "værdi": self.navn})
+        beskrivelse = "Prøv Lykken"
+        return feltEgenskaber, beskrivelse

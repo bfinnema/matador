@@ -8,9 +8,10 @@ class VælgSpil(object):
         pass
 
     def vælgSpil(self, spil_liste):
-        valgt_spil = spil_liste[0]
+        self.valgt_spil = spil_liste[0]
         def spilvalg(number):
-            valgt_spil = spil_liste[number]
+            self.valgt_spil = spil_liste[number]
+            print(f"I vælgSpil. Valgt spil: number {number}, name {spil_liste[number]['name']}")
             window.destroy()
             pass
         window = tk.Tk()
@@ -25,4 +26,4 @@ class VælgSpil(object):
             btn_field.pack(padx=2, pady=2)
             i += 1
         window.mainloop()
-        return valgt_spil
+        return self.valgt_spil

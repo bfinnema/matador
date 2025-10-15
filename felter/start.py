@@ -1,5 +1,4 @@
 from felter.felt import Felt
-from spiller import Spiller
 
 class Start(Felt):
 
@@ -19,3 +18,10 @@ class Start(Felt):
             print("Du passerer Start men får ikke startpenge")
             sp.beskedTilSpiller("Du passerer Start men får ikke startpenge")
         pass
+
+    def hentFeltEgenskaber(self):
+        feltEgenskaber = []
+        feltEgenskaber.append({"nøgle": "Navn", "værdi": self.navn})
+        feltEgenskaber.append({"nøgle": "Udbetaling", "værdi": self.gevinst})
+        beskrivelse = "Når De passerer Start udbetaler banken %s kr." %(self.gevinst)
+        return feltEgenskaber, beskrivelse

@@ -1,5 +1,4 @@
 from felter.felt import Felt
-from spiller import Spiller
 
 class Faengsel(Felt):
 
@@ -8,28 +7,28 @@ class Faengsel(Felt):
         self.kaution = kaution
         pass
 
-    def faengselsRunde(self, sp, toEns):
+    def forblivFængslet(self, sp):
         sp.antalRunderIFaengsel += 1
-        sp.besked = "Du har siddet i fængsel i %s runder" %sp.antalRunderIFaengsel
-        print(sp.besked)
-        if toEns:
-            print("Du slog to ens og løslades derfor.")
-            self.loeslades(sp)
-        elif sp.antalBenaadningsKort > 0 and input("Vil du bruge et benådningskort for at komme ud?") in ("y", "j", "yes", "ja", "Y", "J", "Yes", "Ja"):
-            self.loeslades(sp)
-            sp.antalBenaadningsKort -= 1
-            print("Du brugte et benådningskort og har nu %s tilbage" %sp.antalBenaadningsKort)
-        elif input("Vil du betale %s for at komme ud?" %self.kaution) in ("y", "j", "yes", "ja", "Y", "J", "Yes", "Ja"):
-            self.loeslades(sp)
-            sp.transaktion(-self.kaution)
-            print("Du betalte kaution")
-        elif sp.antalRunderIFaengsel > 2:
-            print("Du har siddet i fængsel i det maksimale antal runder: %s" %sp.antalRunderIFaengsel)
-            self.loeslades(sp)
-            sp.transaktion(-self.kaution)
-            print("Du betalte kaution")
-        else:
-            print("Du skal fortsat sidde i fængsel")
+        sp.beskedTilSpiller("Du har siddet i fængsel i %s runder" %sp.antalRunderIFaengsel)
+        print("Du skal fortsat sidde i fængsel")
+        pass
+
+    def benådning(self, sp):
+        self.loeslades(sp)
+        sp.antalBenaadningsKort -= 1
+        t = "Du brugte et benådningskort og har nu %s tilbage" %sp.antalBenaadningsKort
+        print(t)
+        sp.beskedTilSpiller(t)
+        pass
+
+    def løsladModKaution(self, sp, banken):
+        t = f"Du løslades mod kaution."
+        sp.beskedTilSpiller(t)
+        print(t)
+        self.loeslades(sp)
+        sp.betal(banken, self.kaution)
+        print("Du betalte kaution")
+        pass
 
     def loeslades(self, sp):
         sp.faengslet = False
@@ -37,3 +36,10 @@ class Faengsel(Felt):
         sp.proevLykkenRyk = 0
         sp.erLigeKommetUd = True
         sp.antalRunderIFaengsel = 0
+
+    def hentFeltEgenskaber(self):
+        feltEgenskaber = []
+        feltEgenskaber.append({"nøgle": "Navn", "værdi": self.navn})
+        feltEgenskaber.append({"nøgle": "Kaution", "værdi": self.kaution})
+        beskrivelse = "Fængsel"
+        return feltEgenskaber, beskrivelse

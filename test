@@ -1,0 +1,9 @@
+
+db.mgames.updateOne(
+    { name: "TESTING", "players.playerName": "Jens" },
+    { $set: {"players.$.account": 41000, "players.$.assets": 51000} }
+)
+db.mgames.updateOne(
+    { name: "TESTING" },
+    { $set: {"bank.account": 310000} }
+)

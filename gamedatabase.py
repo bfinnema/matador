@@ -24,13 +24,42 @@ class GameDatabase(object):
             game = x
         return game
 
-    def savePlayerStatus(self, player):
+    def savePlayersStatus(self, game_name, players):
+        myquery = { "name": game_name }
+        newvalues = { "$set": { "players": players } }
+        self.game_collection.update_one(myquery, newvalues)
+        print(f"Synced the players of game {game_name} to the DB")
         pass
 
-    def saveFieldStatus(self, field):
+    def saveOnePlayerStatus(self, game_name, player):
         pass
 
-    def saveGroupStatus(self, group):
+    def saveFieldsStatus(self, game_name, fields):
+        myquery = { "name": game_name }
+        newvalues = { "$set": { "fields": fields } }
+        self.game_collection.update_one(myquery, newvalues)
+        print("Synced the fields to the DB")
+        pass
+
+    def saveGroupsStatus(self, game_name, groups):
+        myquery = { "name": game_name }
+        newvalues = { "$set": { "groups": groups } }
+        self.game_collection.update_one(myquery, newvalues)
+        print("Synced the groups to the DB")
+        pass
+
+    def saveBankStatus(self, game_name, bank):
+        myquery = { "name": game_name }
+        newvalues = { "$set": { "bank": bank } }
+        self.game_collection.update_one(myquery, newvalues)
+        print("Synced the bank to the DB")
+        pass
+
+    def saveActivePlayer(self, game_name, actPlayerNo):
+        myquery = { "name": game_name }
+        newvalues = { "$set": { "activePlayer": actPlayerNo } }
+        self.game_collection.update_one(myquery, newvalues)
+        print("Synced active player number to the DB")
         pass
 
     def classicBlueprint(self):

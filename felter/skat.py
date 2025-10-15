@@ -1,5 +1,4 @@
 from felter.felt import Felt
-from spiller import Spiller
 
 class Skat(Felt):
 
@@ -11,7 +10,7 @@ class Skat(Felt):
         pass
 
     def landet(self, sp, terningSum, banken):
-        skatAfKonto = self.traekProcent/100 * sp.konto
+        skatAfKonto = int(self.traekProcent/100 * sp.konto)
         if skatAfKonto < self.maxSkat:
             skat = skatAfKonto
         else:
@@ -19,7 +18,13 @@ class Skat(Felt):
         print("Skat: %s procent eller maksimalt %s kr." %(self.traekProcent, self.maxSkat))
         print("Du skal betale %s kr. Din konto før skat: %s." %(skat, sp.konto))
         sp.beskedTilSpiller("Skat: %s procent eller maksimalt %s kr. Du skal betale %s kr. Din konto før skat: %s." %(self.traekProcent, self.maxSkat, skat, sp.konto))
-        """ sp.transaktion(-skat)
-        print("Din konto efter skat: %s." %(sp.konto)) """
         self.samletProvenu = self.samletProvenu + skat
-        return self.LaesFeltType(), skat, False
+        return banken, skat, 0
+
+    def hentFeltEgenskaber(self):
+        feltEgenskaber = []
+        feltEgenskaber.append({"nøgle": "Navn", "værdi": self.navn})
+        feltEgenskaber.append({"nøgle": "Trækprocent", "værdi": self.traekProcent})
+        feltEgenskaber.append({"nøgle": "maxSkat", "værdi": self.maxSkat})
+        beskrivelse = "Når De lander på dette felt, skal De betale %s procent af Deres konto eller maksimalt %s kr." %(self.traekProcent, self.maxSkat)
+        return feltEgenskaber, beskrivelse

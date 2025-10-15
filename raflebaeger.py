@@ -13,15 +13,17 @@ class RafleBaeger(object):
     def ryst(self):
         terningSum = 0
         toEns = False
+        terningKast = []
         for t in self.terninger:
             t.kast()
             terningSum += t.vaerdi
+            terningKast.append(t.vaerdi)
         if self.antalTerninger == 2:
             # terningSum = self.terninger[0].vaerdi + self.terninger[1].vaerdi
-            print("Du slog %s og %s, ialt %s." %(self.terninger[0].vaerdi, self.terninger[1].vaerdi, terningSum))
+            # print("Du slog %s og %s, ialt %s." %(self.terninger[0].vaerdi, self.terninger[1].vaerdi, terningSum))
             if self.terninger[0].vaerdi == self.terninger[1].vaerdi:
                 toEns = True
                 print("Der var sgu to ens!!")
-        return terningSum, toEns
+        return terningKast, terningSum, toEns
 
     
